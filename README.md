@@ -1,8 +1,8 @@
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# Name : Emily Lan
-# SID : 1757014
-# CCID : zlan4
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Name : Emily Lan
+SID : 1757014
+CCID : zlan4
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 Design Choices
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -12,7 +12,6 @@ Design Choices
 
 3. I decided to use a linked list to keep track of running and suspended processes because they can grow and shrink dynamically. Memory can be simply allocated or deallocated as required for individual nodes. In addition, inserting or deleting nodes in a linked list is generally more efficient.
 
-
 System Calls Used
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 1. kill()
@@ -20,14 +19,13 @@ System Calls Used
 3. _exit()
 4. chdir()
 5. getcwd()
-6. sigaction()
-7. signal()
-8. pipe()
-9. fork()
-10. execve()
-11. close()
-12. open()
-13. dup2()
+6. signal()
+7. pipe()
+8. fork()
+9. execve()
+10. close()
+11. open()
+12. dup2()
 
 Testing Implementation
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -36,3 +34,9 @@ In addition to testing my program with the examples provided in the assignment, 
 I also needed to test if my shell was properly waiting for foreground executions to terminate before returning control to the user. So, I used the command /usr/bin/sleep 10. After pressing enter, the prompt > should not be visible to the user until 10 seconds have passed. This test case confirmed that my shell was waiting for foreground processes to finish before returning control to the user. I used the same command to test the ^Z and ^C keystrokes. If ^Z was entered after the command, the prompt > should be immediately displayed because the process has been suspended. Then, if the jobs command is entered, the full execution command, along with a process status of T and the PID should be printed to the terminal. If ^C was entered instead, the prompt > should be immediately visible again without exiting dragonshell because the ^Z and ^C signals should apply only to child processes and not the parent. Then, if the jobs command is entered, nothing should be printed because the process was terminated, and should be removed from the process table.
 
 Finally, I created my own test cases to verify that my program could handle chained input and output redirection. I modified the helloworld.c program to take user input from stdin and print it to stdout. I then created a file with the string "Hello World Again!" and fed it as the input file to helloworld.c. I chose an output file name that did not exist to confirm whether a new file would be created, if it doesn't already exist. I repeated the same test with a different string in the input file to verify if the output file would be overwritten, which is the desired case. Overall, implementing these additional tests allowed me to identify the pitfalls of my code and develop a robust shell.
+
+References
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+1. Linux man page section 2
+2. Lecture notes
+3. Lab presentations
