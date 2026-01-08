@@ -1,8 +1,6 @@
+Interactive Linux Shell
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-Name : Emily Lan
-SID : 1757014
-CCID : zlan4
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Using system calls, the program (DragonShell) executes a small set of built-in commands in addition to external programs that can be found in the user-specified path.
 
 Design Choices
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
